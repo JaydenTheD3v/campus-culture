@@ -2,6 +2,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import "../styles/home.css";
+import { products } from "../data/products";
+import CampaignHero from "../components/ui/CampaignHero";
 
 const collections = [
   { name: "Vintage", image: "/assets/products/vintage.jpg" },
@@ -10,58 +12,16 @@ const collections = [
   { name: "Accessories", image: "/assets/products/accessories.jpg" },
 ];
 
-const latestDrops = [
-  {
-    id: "cc-001",
-    name: "UNT Retro Tee",
-    price: 32,
-    image: "/assets/products/retro-tee.jpg",
-  },
-  {
-    id: "cc-002",
-    name: "Campus Hoodie",
-    price: 65,
-    image: "/assets/products/hoodie.jpg",
-  },
-  {
-    id: "cc-003",
-    name: "Varsity Jacket",
-    price: 89,
-    image: "/assets/products/varsity.jpg",
-  },
-  {
-    id: "cc-004",
-    name: "Campus Cap",
-    price: 28,
-    image: "/assets/products/cap.jpg",
-  },
-];
+const latestDrops = products.filter((p) => p.featured);
 
 export default function Home() {
   return (
     <main className="store-home">
-      <section className="store-hero">
-        <div className="store-hero-inner container">
-          <p className="store-hero-label">NEW DROP / 001</p>
 
-          <h1>
-            CAMPUS
-            <br />
-            CLASSICS.
-          </h1>
+      {/* Campaign Carousel */}
+      <CampaignHero />
 
-          <p className="store-hero-subtitle">REIMAGINED.</p>
-
-          <Link to="/shop" className="store-hero-button">
-            SHOP THE DROP <ArrowUpRight size={18} />
-          </Link>
-        </div>
-
-        <div className="store-hero-index" aria-hidden="true">
-          01 / 03
-        </div>
-      </section>
-
+      {/* Featured Collections */}
       <section className="store-section container">
         <div className="store-section-heading">
           <div>
@@ -69,7 +29,7 @@ export default function Home() {
             <h2>Featured Collections</h2>
           </div>
 
-          <Link to="/shop">
+          <Link to="/shop?view=collections">
             View All <ArrowRight size={16} />
           </Link>
         </div>
@@ -78,7 +38,7 @@ export default function Home() {
           {collections.map((collection) => (
             <Link
               key={collection.name}
-              to="/shop"
+              to={`/shop?collection=${encodeURIComponent(collection.name)}`}
               className="collection-card"
             >
               <div className="collection-image">
@@ -87,16 +47,19 @@ export default function Home() {
                   alt={collection.name}
                   loading="lazy"
                 />
+
                 <span className="collection-overlay">
                   EXPLORE <ArrowUpRight size={16} />
                 </span>
               </div>
+
               <h3>{collection.name}</h3>
             </Link>
           ))}
         </div>
       </section>
 
+      {/* Latest Drops */}
       <section className="store-section container">
         <div className="store-section-heading">
           <div>
@@ -104,7 +67,7 @@ export default function Home() {
             <h2>Latest Drops</h2>
           </div>
 
-          <Link to="/shop">
+          <Link to="/shop?view=new-drops">
             Shop All <ArrowRight size={16} />
           </Link>
         </div>
@@ -118,10 +81,11 @@ export default function Home() {
             >
               <div className="drop-image">
                 <img
-                  src={product.image}
+                  src={product.images[0]}
                   alt={product.name}
                   loading="lazy"
                 />
+
                 <span className="drop-tag">NEW</span>
               </div>
 
@@ -132,6 +96,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Brand Statement */}
       <section className="culture-banner">
         <div className="container">
           <p>APPAREL. COMMUNITY. CREATIVITY.</p>
@@ -139,6 +104,7 @@ export default function Home() {
           <span>WHERE SCHOOL SPIRIT MEETS CULTURE.</span>
         </div>
       </section>
+
     </main>
   );
 }

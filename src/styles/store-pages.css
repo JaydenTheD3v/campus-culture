@@ -1,0 +1,213 @@
+.cc-page {
+  padding-block: 48px 80px;
+  min-height: 60vh;
+}
+.cc-heading {
+  margin-bottom: 28px;
+}
+.cc-heading h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 8px 0 16px;
+}
+.cc-page h2 {
+  font-family: var(--font-heading);
+}
+.cc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.cc-product {
+  margin: 24px 0 56px;
+}
+.cc-product-photo {
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  background: #f3f3f3;
+}
+.cc-panel {
+  border: 1px solid #ddd;
+  padding: 24px;
+  background: #fafafa;
+}
+.cc-panel h2 {
+  margin-top: 0;
+}
+.cc-toolbar,
+.cc-options,
+.cc-steps {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cc-toolbar {
+  border-block: 1px solid #ddd;
+  padding: 16px 0;
+}
+.cc-options button,
+.cc-secondary {
+  background: white;
+  border: 1px solid #aaa;
+  padding: 10px 14px;
+  color: #111;
+}
+.cc-options button[aria-pressed="true"] {
+  background: #111;
+  color: white;
+  border-color: #111;
+}
+.cc-button,
+.cc-secondary {
+  display: block;
+  text-align: center;
+  width: 100%;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 15px;
+}
+.cc-button {
+  background: #111;
+  color: white;
+  border: 1px solid #111;
+}
+.cc-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cc-page input,
+.cc-page select,
+.cc-page textarea {
+  padding: 11px;
+  border: 1px solid #aaa;
+  background: white;
+  color: #111;
+  font: inherit;
+  max-width: 100%;
+}
+.cc-page label {
+  display: block;
+  margin: 16px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.cc-page label input,
+.cc-page label textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.cc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+.cc-cart-row {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+}
+.cc-cart-row img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.cc-cart-row h3 {
+  margin: 0;
+}
+.cc-textbutton {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  padding: 10px 0;
+}
+.cc-muted {
+  color: #666;
+  font-size: 0.85rem;
+}
+.cc-steps {
+  margin-bottom: 28px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 16px;
+  justify-content: space-between;
+}
+.cc-steps span {
+  color: #666;
+}
+.cc-steps .current {
+  color: #111;
+  font-weight: 700;
+  border-bottom: 2px solid #111;
+}
+.cc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.cc-metrics div {
+  padding: 20px;
+  background: #f3f3f3;
+}
+.cc-metrics strong {
+  display: block;
+  font-size: 2rem;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .cc-split {
+    grid-template-columns: 1fr;
+  }
+  .cc-metrics {
+    grid-template-columns: 1fr;
+  }
+  .cc-cart-row {
+    grid-template-columns: 75px 1fr auto;
+  }
+  .cc-page {
+    padding-block: 28px 48px;
+  }
+}
+/* Catalog Refinements */
+
+.cc-page .collection-grid {
+  margin-top: 36px;
+  margin-bottom: 40px;
+}
+
+.cc-page .collection-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cc-product-count {
+  margin: 24px 0;
+  font-size: 0.8rem;
+  color: #777;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cc-options button {
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cc-options button:hover {
+  background: #111;
+  color: #fff;
+}
+
+.cc-page .drop-grid {
+  row-gap: 36px;
+}

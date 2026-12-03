@@ -4,7 +4,9 @@ import { Routes, Route } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import StoreLayout from "./components/layout/StoreLayout";
-import PagePlaceholder from "./components/ui/PagePlaceholder";
+import PagePlaceholder from "./components/ui/PagePlaceHolder";
+
+import { Shop, Product, Cart, Checkout, Account, Admin, Designs } from "./pages/StorePages";
 
 export default function App() {
   return (
@@ -16,56 +18,13 @@ export default function App() {
       <Route element={<StoreLayout />}>
         <Route path="/home" element={<Home />} />
 
-        <Route
-          path="/shop"
-          element={
-            <PagePlaceholder
-              title="SHOP ALL"
-              description="Our product catalog is coming soon."
-            />
-          }
-        />
-
-        <Route
-          path="/products/:id"
-          element={
-            <PagePlaceholder
-              title="PRODUCT DETAILS"
-              description="Product details are being developed."
-            />
-          }
-        />
-
-        <Route
-          path="/cart"
-          element={
-            <PagePlaceholder
-              title="YOUR CART"
-              description="Shopping cart functionality is coming soon."
-            />
-          }
-        />
-
-        <Route
-          path="/checkout"
-          element={
-            <PagePlaceholder
-              title="CHECKOUT"
-              description="Simulated checkout is being developed."
-            />
-          }
-        />
-
-        <Route
-          path="/account"
-          element={
-            <PagePlaceholder
-              title="MY ACCOUNT"
-              description="Account functionality is planned."
-            />
-          }
-        />
-
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/products/:id" element={<Product />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/designs" element={<Designs />} />
         <Route
           path="*"
           element={
