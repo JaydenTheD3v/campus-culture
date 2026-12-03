@@ -100,7 +100,7 @@ export default function CampaignHero() {
           aria-hidden="true"
         >
           <img
-            src={slide.image}
+            src={`${import.meta.env.BASE_URL}${slide.image.replace(/^\//, "")}`}
             alt=""
             style={{ objectPosition: slide.position }}
             fetchPriority={index === 0 ? "high" : "auto"}

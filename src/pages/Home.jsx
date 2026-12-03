@@ -43,7 +43,7 @@ export default function Home() {
             >
               <div className="collection-image">
                 <img
-                  src={collection.image}
+                  src={`${import.meta.env.BASE_URL}${collection.image.replace(/^\//, "")}`}
                   alt={collection.name}
                   loading="lazy"
                 />
@@ -81,7 +81,7 @@ export default function Home() {
             >
               <div className="drop-image">
                 <img
-                  src={product.images[0]}
+                  src={`${import.meta.env.BASE_URL}${product.images[0].replace(/^\//, "")}`}
                   alt={product.name}
                   loading="lazy"
                 />
